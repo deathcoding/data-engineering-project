@@ -1,4 +1,6 @@
 import os
+from dotenv import load_dotenv
+load_dotenv()
 
 # API params
 PATH_LAST_PROCESSED = "./data/last_processed.json"
@@ -17,7 +19,7 @@ user_name = os.getenv("POSTGRES_DOCKER_USER", "localhost")
 POSTGRES_URL = f"jdbc:postgresql://{user_name}:5432/postgres"
 POSTGRES_PROPERTIES = {
     "user": "postgres",
-    "password": os.getenv("POSTGRES_PASSWORD"),
+    "password": os.getenv("5668"),
     "driver": "org.postgresql.Driver",
 }
 
@@ -54,4 +56,5 @@ COLUMNS_TO_KEEP = [
     "date_de_publication",
     "date_de_fin_de_la_procedure_de_rappel",
 ]
+
 DB_FIELDS = COLUMNS_TO_KEEP + COLUMNS_TO_NORMALIZE + NEW_COLUMNS
